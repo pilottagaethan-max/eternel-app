@@ -1,7 +1,9 @@
+import Link from "next/link";
 import Button from "@/components/Button";
 import Logo from "@/components/Logo";
 
 export default function Home() {
+  console.log(process.env.NEXT_PUBLIC_SUPABASE_URL);
   return (
     <main className="min-h-screen flex flex-col items-center justify-center bg-stone-50 px-6 text-center">
 
@@ -15,13 +17,17 @@ export default function Home() {
 
       <div className="mt-12 flex gap-4">
 
-        <Button>
-          Commencer mon histoire
-        </Button>
+        <Link href="/auth/register">
+  <Button>
+    Commencer mon histoire
+  </Button>
+</Link>
 
-        <Button variant="secondary">
-          Découvrir le projet
-        </Button>
+        <Link href="/auth/login">
+  <Button variant="secondary">
+    Se connecter
+  </Button>
+</Link>
 
       </div>
 
